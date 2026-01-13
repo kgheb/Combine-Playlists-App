@@ -15,7 +15,7 @@ To allow the spotify apps to access your account:
    * App Name: "My App"
    * App Description: "Allows python code to access the Spotify API"
    * Website: leave empty
-   * Redirect URI: "https://localhost/"
+   * Redirect URI: "https://127.0.0.1"
 * Check the agreement and click save
 * Click settings at the top right
 * Copy your “Client ID” and paste it in the “client-id.txt” file

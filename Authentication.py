@@ -6,7 +6,7 @@ with open('client-id.txt') as file:
     clientId = file.read()
 with open('client-secret.txt') as file:
     clientSecret = file.read()
-redirectUri='https://localhost/'
+redirectUri='https://127.0.0.1'
 #sets scopes to allow code to edit spotify playlists
 scopes = ['playlist-modify-public', 'playlist-modify-private', 'user-library-read']
 
