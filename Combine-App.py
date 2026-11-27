@@ -63,8 +63,8 @@ for spPlaylist in listOfPlaylists:
     gSongList = []
 
     #defines the repeat times that will be used to make the song lists
-    eRepeatTimes = math.ceil(sp.playlist_tracks(ePlaylist, 'total')['total']/100)
-    gRepeatTimes = math.ceil(sp.playlist_tracks(gPlaylist, 'total')['total']/100)
+    eRepeatTimes = math.ceil(sp.playlist_tracks(ePlaylist, 'total')['total']/50)
+    gRepeatTimes = math.ceil(sp.playlist_tracks(gPlaylist, 'total')['total']/50)
 
     #defines the function that makes song lists
         #repeatTimes - the number of times the for loop in the function has to repeat to include all of the songs in the playlist
@@ -76,7 +76,7 @@ for spPlaylist in listOfPlaylists:
             dictList = ((sp.playlist_tracks(playlist, 'items.track.uri', offset = index))['items'])
             for item in dictList:
                 songList.append(item['track']['uri'])
-            index +=100
+            index +=50
 
     #runs the function on both the given and everything playlists
     makeSongList(gRepeatTimes, gPlaylist, gSongList)
@@ -94,12 +94,12 @@ for spPlaylist in listOfPlaylists:
 
     #adds the songs from the addList to the everything playlist and displays the number of songs added to a playlist
         #if the addList is empty, print a message saying which playlist's songs are in the everything playlist already
-    aRepeatTimes = math.ceil(len(addList)/100)
+    aRepeatTimes = math.ceil(len(addList)/50)
     if addList != []:
         index = 0 
         for i in range(aRepeatTimes):
             sp.playlist_add_items(ePlaylist, addList[index:index+100])
-            index += 100
+            index += 50
         print("{} song(s) from the playlist \"{}\" succesfully added".format(len(addList), sp.playlist(gPlaylist, 'name')['name']))
     else:
         print("All the songs in the playlist \"{}\" are already in the everything playlist".format(sp.playlist(gPlaylist, 'name')['name']))
@@ -122,6 +122,8 @@ while True:
             likedSongsList.append(dict['track']['uri'])
         break
 
+makeSongList(eRepeatTimes, ePlaylist, eSongList)
+
 #adding liked songs to addlist
 for song in likedSongsList:
     if song in eSongList:
@@ -130,12 +132,12 @@ for song in likedSongsList:
         addList.append(song)
 
 #adding addlist to playlist
-aRepeatTimes = math.ceil(len(addList)/100)
+aRepeatTimes = math.ceil(len(addList)/50)
 if addList != []:
     index = 0 
     for i in range(aRepeatTimes):
-        sp.playlist_add_items(ePlaylist, addList[index:index+100])
-        index += 100
+        sp.playlist_add_items(ePlaylist, addList[index:index+50])
+        index += 50
     print("{} song(s) from \"Liked Songs\" succesfully added".format(len(addList)))
 else:
     print("All the songs in \"Liked Songs\" are already in the everything playlist")

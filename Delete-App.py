@@ -59,12 +59,12 @@ totalSongList = []
 for playlist in listOfPlaylists:
     index = 0
      #defines the repeat times that will be used to make the song list
-    repeatTimes = math.ceil(sp.playlist_tracks(playlist, 'total')['total']/100)
+    repeatTimes = math.ceil(sp.playlist_tracks(playlist, 'total')['total']/50)
     for i in range(repeatTimes):
             dictList = ((sp.playlist_tracks(playlist, 'items.track.uri', offset = index))['items'])
             for item in dictList:
                 totalSongList.append(item['track']['uri'])
-            index +=100
+            index +=50
 
 eSongList = []
 
@@ -75,7 +75,7 @@ for i in range(eRepeatTimes):
     dictList = ((sp.playlist_tracks(ePlaylist, 'items.track.uri', offset = index))['items'])
     for item in dictList:
         eSongList.append(item['track']['uri'])
-    index +=100
+    index +=50
 
 #adding all songs from liked songs to total songs list
 offset=0
